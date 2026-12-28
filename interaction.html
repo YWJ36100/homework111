@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山居秋暝 · 观众互动问卷</title>
+<style>
+:root{--paper:#f3f0e6;--card:#fffdf5;--ink:#233d39;--muted:#526962;--green:#28554b;--deep:#203c37;--sage:#769787;--line:#bcc9bd;--pale:#edf2e7;--soft:#e3eadf;--rust:#ab663a;--cream:#fff3c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.4}header,main,footer{max-width:1180px;margin:auto;padding:20px 28px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"KaiTi","STKaiti",serif;font-size:21px}.brand strong{display:block}.brand small,.muted{color:var(--muted)}.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--sage)}.btn{border:1px solid #91a69a;background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;transition:background .18s,color .18s,transform .18s}.btn:hover{background:var(--soft)}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.primary:hover{background:#1f473e}.btn.ghost{border-color:transparent;background:transparent}.btn.danger{color:#854d32;border-color:#c8a58e}.hero{position:relative;overflow:hidden;border-radius:18px;background:#b1c5b9;min-height:285px;display:flex;align-items:flex-end;margin-top:4px}.hero svg{position:absolute;inset:0;width:100%;height:100%}.overlay{position:relative;margin:28px;padding:18px 26px;border-radius:13px;background:rgba(243,240,230,.9);max-width:650px}.eyebrow{font-size:14px;letter-spacing:2px;color:var(--muted);font-weight:700}.overlay h1{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:clamp(38px,5vw,62px);letter-spacing:.12em;line-height:1.15;margin:7px 0 5px}.overlay p{margin:0;font-size:18px}.hero-tag{display:inline-block;margin-top:12px;padding:4px 11px;background:var(--green);color:#fff;border-radius:20px;font-size:13px;letter-spacing:1px}.mode-tabs{display:flex;gap:10px;margin:20px 0 16px;flex-wrap:wrap}.tab{flex:1;min-width:190px;text-align:left;border:1px solid var(--line);background:rgba(255,253,245,.65);border-radius:11px;padding:13px 17px;color:var(--muted);display:flex;align-items:center;gap:12px}.tab .tab-no{font-size:13px;border:1px solid currentColor;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}.tab strong{display:block;font-size:17px}.tab small{font-size:12px}.tab.active{background:var(--green);border-color:var(--green);color:#fff}.panel{display:none}.panel.active{display:block;animation:appear .25s ease}@keyframes appear{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}.card{background:var(--card);border:1px solid #c8d0c1;border-radius:15px;padding:24px}.quiz-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.75fr);gap:18px}.question-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.question-type{color:var(--green);font-weight:700;letter-spacing:1px}.progress-text{font-size:14px;color:var(--muted)}.progress{height:7px;background:#e5e9df;border-radius:6px;overflow:hidden;margin:13px 0 23px}.progress-bar{height:100%;width:0;background:var(--sage);border-radius:6px;transition:width .25s}.question{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:clamp(23px,2.5vw,30px);line-height:1.55;margin:0 0 18px}.answers{display:grid;gap:11px}.answer{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:1px solid #c8d0c1;background:#fbfaf3;color:var(--ink);padding:13px 16px;border-radius:10px;line-height:1.5;transition:border .15s,background .15s}.answer:hover{border-color:var(--sage);background:var(--pale)}.answer .letter{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#e7ece2;color:var(--green);font-weight:700;flex:none}.answer.selected{border-color:var(--green);background:#e5eee3}.answer.correct{border-color:#4f8064;background:#e0eee0}.answer.correct .letter{background:#4f8064;color:#fff}.answer.wrong{border-color:#b37855;background:#f5e7dc}.answer.wrong .letter{background:#a96c48;color:#fff}.feedback{margin-top:17px;min-height:72px;border-left:4px solid var(--sage);padding:12px 15px;background:var(--pale);color:#3b554c}.feedback.good{border-left-color:#4f8064}.feedback.try{border-left-color:var(--rust)}.question-actions{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.side-stack{display:grid;gap:18px;align-content:start}.quote{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:22px;line-height:1.7;color:var(--green);margin:10px 0 0}.score-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px}.score-number{font-size:46px;line-height:1;color:var(--green);font-weight:700}.score-number small{font-size:18px;color:var(--muted);font-weight:400}.timer{text-align:center}.timer-value{font-size:52px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--deep);margin:10px 0}.timer-value.finished{color:var(--rust);font-size:35px}.timer-actions{display:flex;justify-content:center;gap:8px}.key-hint{font-size:12px;color:var(--muted);margin:14px 0 0}.section-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:16px}.section-heading h2{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:30px;margin:0}.section-heading p{margin:4px 0 0;color:var(--muted)}.poll-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.poll-card h3{font-size:21px;line-height:1.55;margin:6px 0 4px}.poll-help{font-size:13px;color:var(--muted);margin:0 0 18px}.poll-list{display:grid;gap:15px}.poll-meta{display:flex;justify-content:space-between;gap:12px;align-items:center}.poll-option{font-weight:700}.poll-count{font-size:14px;color:var(--muted);white-space:nowrap}.poll-track{height:9px;background:#e6e9e0;border-radius:6px;overflow:hidden;margin:7px 0}.poll-fill{height:100%;width:0;background:var(--sage);border-radius:6px;transition:width .25s}.poll-row:nth-child(2) .poll-fill{background:#5f8073}.poll-row:nth-child(3) .poll-fill{background:#93a78e}.poll-row:nth-child(4) .poll-fill{background:#b1a77d}.poll-controls{display:flex;justify-content:flex-end;gap:6px}.vote-btn{border:1px solid #aebbb0;background:#fffdf7;color:var(--green);border-radius:6px;min-width:38px;padding:2px 9px}.vote-btn:hover{background:var(--soft)}.evidence{margin-top:18px;padding:12px 14px;background:var(--pale);border-left:3px solid var(--sage);font-size:14px}.poll-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.total-votes{font-size:18px}.total-votes strong{font-size:30px;color:var(--green)}.voice-layout{display:grid;grid-template-columns:340px 1fr;gap:18px}.voice-prompt{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:26px;line-height:1.55;color:var(--green);margin:8px 0 16px}.voice-form textarea{width:100%;min-height:110px;resize:vertical;border:1px solid #aebbb0;border-radius:9px;background:#fffef8;color:var(--ink);padding:12px;line-height:1.6}.form-meta{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;font-size:13px;color:var(--muted)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.chip{border:1px solid #aebbb0;background:var(--pale);color:var(--green);border-radius:18px;padding:5px 12px}.chip:hover{background:#dce8d8}.voice-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}.empty{grid-column:1/-1;min-height:220px;display:grid;place-items:center;text-align:center;border:1px dashed #aebbb0;border-radius:12px;color:var(--muted);padding:25px}.voice-note{position:relative;background:#f5f2df;border:1px solid #d7d2b8;border-radius:10px;padding:18px;min-height:105px;display:flex;flex-direction:column;justify-content:space-between}.voice-note:nth-child(3n+2){background:#eaf0e4;border-color:#ccd8c7}.voice-note:nth-child(3n+3){background:#f2e9dc;border-color:#ddcbb8}.voice-note p{font-family:"KaiTi","STKaiti","SimSun",serif;font-size:21px;line-height:1.55;margin:8px 0;overflow-wrap:anywhere}.voice-note small{color:var(--muted)}.remove-note{align-self:flex-end;border:0;background:transparent;color:var(--muted);font-size:12px;padding:2px}.remove-note:hover{color:var(--rust)}.result-box{margin-top:18px;background:var(--deep);color:#eef4e8;border-radius:15px;padding:25px}.result-box[hidden]{display:none}.result-head{display:flex;justify-content:space-between;gap:18px;align-items:center}.result-head h3{font-size:25px;margin:0}.result-score{font-size:42px;font-weight:700}.result-box p{margin:8px 0}.review{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:18px;font-size:13px}.review-item{padding:9px 0;border-top:1px solid #526c60}.review-item.bad{color:#f1c7a8}.footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted)}.footer-actions{display:flex;gap:8px;flex-wrap:wrap}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:0 5px 20px rgba(0,0,0,.18)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}[hidden]{display:none!important}
+@media(max-width:850px){.quiz-layout,.poll-grid,.voice-layout{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.voice-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.header-actions .status{display:none}}
+@media(max-width:600px){header,main,footer{padding:14px}.brand small{display:none}.hero{min-height:250px}.overlay{margin:16px;padding:15px 18px}.tab{min-width:100%;padding:10px 14px}.card{padding:18px}.side-stack{grid-template-columns:1fr}.question-actions{flex-wrap:wrap}.voice-wall{grid-template-columns:1fr}.review{grid-template-columns:1fr}.section-heading{display:block}.section-heading .btn{margin-top:10px}.footer-inner{display:block}.footer-actions{margin-top:12px}.result-head{display:block}.poll-footer{align-items:flex-start;flex-direction:column}}
+@media print{.mode-tabs,.header-actions,.question-actions,.timer,.footer-actions,.poll-controls,.remove-note{display:none!important}.panel{display:block!important;page-break-before:always}.panel:first-of-type{page-break-before:auto}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark">山</div><div><strong>山水诗课堂</strong><small>唐诗研习 / 答辩现场互动</small></div></div>
+  <div class="header-actions"><span class="status"><span class="dot"></span>单机离线 · 数据不上传</span><button class="btn" id="fullscreenBtn" type="button">全屏投屏</button></div>
+</header>
+<main>
+  <section class="hero" aria-label="山居秋暝互动问卷封面">
+    <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="程序绘制的秋山、月光、竹林与溪流">
+      <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#344e56"/><stop offset="1" stop-color="#c7d0bb"/></linearGradient><linearGradient id="river" x1="0" x2="1"><stop stop-color="#a4beb5"/><stop offset="1" stop-color="#d4dfcf"/></linearGradient></defs>
+      <rect width="1200" height="340" fill="url(#sky)"/>
+      <circle cx="920" cy="63" r="40" fill="#fff3c8" opacity=".88"/>
+      <path d="M0 185 L130 100 L250 176 L380 83 L535 178 L700 105 L845 173 L1010 91 L1200 166 V340 H0Z" fill="#829b91"/>
+      <path d="M0 225 L160 153 L300 222 L475 132 L635 225 L805 155 L945 213 L1080 143 L1200 204 V340 H0Z" fill="#58766a"/>
+      <path d="M0 272 L180 211 L345 268 L510 195 L690 269 L850 212 L1020 263 L1200 205 V340 H0Z" fill="#375b50"/>
+      <path d="M420 226 Q560 240 500 263 T760 340 H245 Q535 272 420 250Z" fill="url(#river)" opacity=".92"/>
+      <g stroke="#e1eee0" stroke-width="2" opacity=".75"><path d="M430 276 h48"><animate attributeName="opacity" values=".2;.9;.2" dur="2.2s" repeatCount="indefinite"/></path><path d="M490 296 h56"><animate attributeName="opacity" values=".8;.2;.8" dur="2.7s" repeatCount="indefinite"/></path><path d="M548 316 h70"><animate attributeName="opacity" values=".2;.85;.2" dur="2.4s" repeatCount="indefinite"/></path></g>
+      <g stroke="#24473e" stroke-width="4"><path d="M1030 280 l-8 -130 M1080 300 l-5 -160 M1130 305 l-8 -140"/><path d="M1025 200 l-25 -18 m27 8 l22 -22 M1077 205 l-25 -18 m27 6 l23 -23 M1125 220 l-22 -18 m24 6 l20 -21"/></g>
+    </svg>
+    <div class="overlay"><div class="eyebrow">王维 · 唐 / 互动微课</div><h1>山居秋暝</h1><p>读诗 · 投票 · 表达，让每一种理解都有诗句依据</p><span class="hero-tag">观众互动问卷</span></div>
+  </section>
+
+  <nav class="mode-tabs" aria-label="互动模式">
+    <button class="tab active" type="button" data-panel="quizPanel"><span class="tab-no">01</span><span><strong>诗意辨析</strong><small>6 道选择题 · 即时解析</small></span></button>
+    <button class="tab" type="button" data-panel="pollPanel"><span class="tab-no">02</span><span><strong>观众投票</strong><small>举手统计 · 文本揭晓</small></span></button>
+    <button class="tab" type="button" data-panel="voicePanel"><span class="tab-no">03</span><span><strong>诗意观点墙</strong><small>收集关键词 · 留下表达</small></span></button>
+  </nav>
+
+  <section class="panel active" id="quizPanel">
+    <div class="quiz-layout">
+      <article class="card">
+        <div class="question-top"><span class="question-type" id="questionType">动静关系</span><span class="progress-text" id="questionProgress">第 1 / 6 题</span></div>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="quizProgressBar"></div></div>
+        <h2 class="question" id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite">选择答案后查看解析。</div>
+        <div class="question-actions"><button class="btn" id="prevQuestion" type="button">← 上一题</button><button class="btn" id="revealAnswer" type="button">显示文本解析</button><button class="btn primary" id="nextQuestion" type="button">下一题 →</button></div>
+      </article>
+      <aside class="side-stack">
+        <section class="card"><div class="eyebrow">本联诗句</div><blockquote class="quote" id="questionQuote"></blockquote><div class="score-row"><span class="muted">当前得分</span><span class="score-number"><span id="scoreValue">0</span><small> / 6</small></span></div><div class="muted" id="answeredCount">已答 0 题</div></section>
+        <section class="card timer"><div class="eyebrow">思考倒计时</div><div class="timer-value" id="timerValue">20</div><div class="timer-actions"><button class="btn primary" id="timerStart" type="button">开始 20 秒</button><button class="btn" id="timerReset" type="button">重置</button></div><p class="key-hint">键盘 A—D 作答，← → 切题</p></section>
+      </aside>
+    </div>
+    <section class="result-box" id="resultBox" hidden aria-live="polite"><div class="result-head"><div><h3>本场诗意辨析结果</h3><p id="resultMessage"></p></div><div class="result-score" id="resultScore"></div></div><div class="review" id="answerReview"></div><button class="btn" id="restartQuiz" type="button" style="margin-top:18px;background:#fffdf5;color:#233d39">重新答题</button></section>
+  </section>
+
+  <section class="panel" id="pollPanel">
+    <div class="section-heading"><div><h2>现场观众投票</h2><p>观众举手，主持人点击“＋1”代录；误点可用“−”调整。</p></div><button class="btn danger" id="resetPolls" type="button">清空投票</button></div>
+    <div class="poll-grid">
+      <article class="card poll-card"><div class="eyebrow">投票 A / 初读感受</div><h3>读完这首诗，你最先感受到的是什么？</h3><p class="poll-help">没有唯一答案，选择之后请用一处诗句说明理由。</p><div class="poll-list" id="pollList0"></div><div class="evidence">追问：你的感受来自“空山”“明月”“清泉”，还是“竹喧”“莲动”？不同理解都可以回到文本寻找依据。</div></article>
+      <article class="card poll-card"><div class="eyebrow">投票 B / 观点碰撞</div><h3>“空山”是否等于“山中绝对无人”？</h3><p class="poll-help">先投票，再揭晓文本证据。</p><div class="poll-list" id="pollList1"></div><div class="evidence" id="pollEvidence" hidden><strong>文本证据：</strong>后文出现“浣女”“渔舟”，可见“空山”并非绝对无人，而是营造清幽开阔的整体氛围。</div><div class="poll-footer"><button class="btn" id="toggleEvidence" type="button">揭晓文本证据</button><span class="muted" id="pollTotalB">本投票 0 票</span></div></article>
+    </div>
+    <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;gap:16px;align-items:center"><div><div class="eyebrow">本场参与度</div><div class="muted">两组投票合计，仅用于现场互动</div></div><div class="total-votes"><strong id="totalVotes">0</strong> 票</div></div>
+  </section>
+
+  <section class="panel" id="voicePanel">
+    <div class="section-heading"><div><h2>诗意观点墙</h2><p>主持人可将观众口头发言整理为关键词或短句，不填写姓名。</p></div><button class="btn danger" id="clearVoices" type="button">清空观点墙</button></div>
+    <div class="voice-layout">
+      <section class="card"><div class="eyebrow">观众表达任务</div><div class="voice-prompt">如果用一个词或一句话概括你心中的秋山，你会说什么？</div><form class="voice-form" id="voiceForm"><label for="voiceInput">记录观众观点</label><textarea id="voiceInput" maxlength="40" placeholder="例如：清幽不等于寂静，人的活动让山林更有生机。"></textarea><div class="form-meta"><span>最多 40 字</span><span id="voiceCharCount">0 / 40</span></div><button class="btn primary" type="submit" style="width:100%">贴上观点墙</button></form><div class="chips" aria-label="快捷关键词"><button class="chip" type="button">清幽</button><button class="chip" type="button">生机</button><button class="chip" type="button">灵动</button><button class="chip" type="button">自可留</button></div><p class="muted" style="font-size:13px">提示：可继续追问“哪一句诗支持你的感受？”</p></section>
+      <section class="voice-wall" id="voiceWall" aria-live="polite"></section>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner"><div>学习目标 · 识别意象 · 分析动静关系 · 用诗句说明情感<br><span id="storageStatus">互动记录仅保存在当前浏览器，不会上传。</span></div><div class="footer-actions"><button class="btn" id="exportRecords" type="button">导出本场记录</button><button class="btn danger" id="resetAll" type="button">重置全部互动</button></div></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+const questions=[
+  {type:"动静关系",quote:"明月松间照，清泉石上流。",q:"“明月松间照，清泉石上流”主要运用了什么表达特点？",options:["动静相衬","纯粹议论","夸张叙事","托物言志"],correct:0,explain:"“照”写月光静静照入松林，“流”写泉水流经山石；一静一动，相互映衬。"},
+  {type:"意象组合",quote:"竹喧归浣女，莲动下渔舟。",q:"下列哪一组意象最能体现“以声响、动势写出山居生机”？",options:["新雨与空山","明月与松林","竹喧与莲动","春芳与王孙"],correct:2,explain:"“竹喧”从声响落笔，“莲动”从动势落笔，二者引出浣女和渔舟，使山林富有生活气息。"},
+  {type:"观察顺序",quote:"竹喧归浣女，莲动下渔舟。",q:"诗人如何写出浣女归来、渔舟顺流？",options:["先直接看见人物全貌","从竹林喧声与莲叶摇动推知","由尾联直接说明","由新雨和秋风推知"],correct:1,explain:"诗人先听到竹林喧声、看到莲叶摇动，再写浣女归来和渔舟顺流，呈现先闻其声、先见其动的观察过程。"},
+  {type:"词义辨析",quote:"空山新雨后，天气晚来秋。",q:"“空山新雨后”中的“空山”应怎样理解？",options:["山中绝对没有人和声音","只是说明山势很高","营造清幽开阔的氛围，并不排斥人的活动","表达诗人惊恐不安"],correct:2,explain:"后文有浣女和渔舟，因此“空山”不是绝对无人，而是表现雨后山林清幽开阔的感受。"},
+  {type:"情感体会",quote:"随意春芳歇，王孙自可留。",q:"尾联“随意春芳歇，王孙自可留”主要表达什么？",options:["急于离开山林","对山中秋景与山居生活的喜爱","对春天消逝的怨恨","对王孙身份的炫耀"],correct:1,explain:"春芳虽已消歇，山中秋景依然值得留居。“自可留”直接表达了对山居生活的欣赏与喜爱。"},
+  {type:"技术思辨",quote:"画面为诗意示意，理解依据来自文本。",q:"互动网页把溪流切换为静景后，下列哪种理解最恰当？",options:["诗歌原文也发生了改变","画面就是历史现场","对比只帮助观察，理解仍要回到“照”“流”等诗句","动态画面比文本更重要"],correct:2,explain:"参数对比是理解诗歌的辅助手段，不会改变原文，也不能替代文本证据。结论仍要由诗句支撑。"}
+];
+const pollDefs=[
+  {options:["清幽宁静","生活生机","秋日萧瑟","留恋山居"]},
+  {options:["是，就是绝对无人","不是，“空山”不排斥人的活动","还不确定"]}
+];
+const STORE_KEY="shanju-audience-interaction-v1";
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(STORE_KEY)||"{}")||{};}catch(error){saved={};}
+const state={
+  current:0,
+  answers:Array.from({length:questions.length},function(_,i){const value=Array.isArray(saved.answers)?saved.answers[i]:null;return Number.isInteger(value)&&value>=0&&value<questions[i].options.length?value:null;}),
+  revealed:Array.from({length:questions.length},function(_,i){return Array.isArray(saved.revealed)?Boolean(saved.revealed[i]):false;}),
+  polls:pollDefs.map(function(def,p){return def.options.map(function(_,o){const value=saved.polls&&saved.polls[p]?Number(saved.polls[p][o]):0;return Number.isFinite(value)&&value>0?Math.floor(value):0;});}),
+  voices:Array.isArray(saved.voices)?saved.voices.filter(function(v){return typeof v==="string";}).slice(0,60):[],
+  evidence:false
+};
+let timer=20,timerId=null,toastId=null;
+const by=function(id){return document.getElementById(id);};
+const letters=["A","B","C","D"];
+function save(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({answers:state.answers,revealed:state.revealed,polls:state.polls,voices:state.voices}));by("storageStatus").textContent="互动记录仅保存在当前浏览器，不会上传。";}
+  catch(error){by("storageStatus").textContent="当前浏览器无法持久保存，建议及时导出互动记录。";}
+}
+function toast(message){const node=by("toast");node.textContent=message;node.classList.add("show");clearTimeout(toastId);toastId=setTimeout(function(){node.classList.remove("show");},2200);}
+function score(){return state.answers.reduce(function(total,answer,i){return total+(answer===questions[i].correct?1:0);},0);}
+function renderQuestion(){
+  const item=questions[state.current],answer=state.answers[state.current],revealed=state.revealed[state.current];
+  by("questionType").textContent=item.type;
+  by("questionProgress").textContent="第 "+(state.current+1)+" / "+questions.length+" 题";
+  by("questionText").textContent=item.q;
+  by("questionQuote").textContent=item.quote;
+  by("quizProgressBar").style.width=((state.current+1)/questions.length*100)+"%";
+  by("scoreValue").textContent=String(score());
+  by("answeredCount").textContent="已答 "+state.answers.filter(function(v){return v!==null;}).length+" 题";
+  const answersNode=by("answers");answersNode.replaceChildren();
+  item.options.forEach(function(option,index){
+    const button=document.createElement("button");button.type="button";button.className="answer";
+    if(answer===index)button.classList.add("selected");
+    if(answer!==null||revealed){if(index===item.correct)button.classList.add("correct");if(answer===index&&index!==item.correct)button.classList.add("wrong");}
+    const letter=document.createElement("span");letter.className="letter";letter.textContent=letters[index];
+    const text=document.createElement("span");text.textContent=option;
+    button.append(letter,text);button.addEventListener("click",function(){chooseAnswer(index);});answersNode.appendChild(button);
+  });
+  const feedback=by("feedback");feedback.className="feedback";
+  if(answer===null&&!revealed){feedback.textContent="选择答案后查看解析。";}
+  else if(answer===null){feedback.textContent="文本解析："+item.explain;}
+  else{const good=answer===item.correct;feedback.classList.add(good?"good":"try");feedback.textContent=(good?"回答正确。":"再想一想。")+item.explain;}
+  by("prevQuestion").disabled=state.current===0;
+  by("nextQuestion").textContent=state.current===questions.length-1?"查看结果":"下一题 →";
+  by("revealAnswer").textContent=revealed?"已显示文本解析":"显示文本解析";
+  resetTimer();
+}
+function chooseAnswer(index){state.answers[state.current]=index;state.revealed[state.current]=true;save();renderQuestion();if(!by("resultBox").hidden)renderResult();}
+function renderResult(){
+  const value=score();by("resultBox").hidden=false;by("resultScore").textContent=value+" / "+questions.length;
+  by("resultMessage").textContent=value===6?"诗意观察员：你能准确用诗句说明理解。":value>=4?"已经读懂诗境，再留意声响、动作与人物的关系。":"再读一遍，圈出“照、流、喧、动、留”，会有新的发现。";
+  const review=by("answerReview");review.replaceChildren();
+  questions.forEach(function(item,i){const node=document.createElement("div");const answer=state.answers[i];node.className="review-item"+(answer===item.correct?"":" bad");node.textContent=(i+1)+". "+item.type+"｜你的答案："+(answer===null?"未作答":letters[answer])+"；正确答案："+letters[item.correct];review.appendChild(node);});
+}
+function resetTimer(){clearInterval(timerId);timerId=null;timer=20;by("timerValue").textContent="20";by("timerValue").classList.remove("finished");by("timerStart").textContent="开始 20 秒";}
+function renderTimer(){by("timerValue").textContent=timer<=0?"时间到":String(timer);by("timerValue").classList.toggle("finished",timer<=0);}
+by("prevQuestion").addEventListener("click",function(){if(state.current>0){state.current-=1;renderQuestion();}});
+by("nextQuestion").addEventListener("click",function(){if(state.current<questions.length-1){state.current+=1;renderQuestion();}else{renderResult();by("resultBox").scrollIntoView({behavior:"smooth",block:"nearest"});}});
+by("revealAnswer").addEventListener("click",function(){state.revealed[state.current]=true;save();renderQuestion();});
+by("restartQuiz").addEventListener("click",function(){state.answers=Array(questions.length).fill(null);state.revealed=Array(questions.length).fill(false);state.current=0;by("resultBox").hidden=true;save();renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
+by("timerStart").addEventListener("click",function(){
+  if(timerId){clearInterval(timerId);timerId=null;by("timerStart").textContent="继续";return;}
+  if(timer<=0)timer=20;renderTimer();by("timerStart").textContent="暂停";
+  timerId=setInterval(function(){timer-=1;renderTimer();if(timer<=0){clearInterval(timerId);timerId=null;by("timerStart").textContent="再来 20 秒";}},1000);
+});
+by("timerReset").addEventListener("click",resetTimer);
+function pollTotal(index){return state.polls[index].reduce(function(a,b){return a+b;},0);}
+function renderPolls(){
+  pollDefs.forEach(function(def,p){
+    const list=by("pollList"+p),total=pollTotal(p);list.replaceChildren();
+    def.options.forEach(function(option,o){
+      const count=state.polls[p][o],percent=total?Math.round(count/total*100):0;
+      const row=document.createElement("div");row.className="poll-row";
+      const meta=document.createElement("div");meta.className="poll-meta";
+      const label=document.createElement("span");label.className="poll-option";label.textContent=letters[o]+". "+option;
+      const countNode=document.createElement("span");countNode.className="poll-count";countNode.textContent=count+" 票 · "+percent+"%";meta.append(label,countNode);
+      const track=document.createElement("div");track.className="poll-track";const fill=document.createElement("div");fill.className="poll-fill";fill.style.width=percent+"%";track.appendChild(fill);
+      const controls=document.createElement("div");controls.className="poll-controls";
+      const minus=document.createElement("button");minus.type="button";minus.className="vote-btn";minus.textContent="−";minus.setAttribute("aria-label",option+"减少一票");minus.disabled=count===0;minus.addEventListener("click",function(){if(state.polls[p][o]>0)state.polls[p][o]-=1;save();renderPolls();});
+      const plus=document.createElement("button");plus.type="button";plus.className="vote-btn";plus.textContent="＋1";plus.setAttribute("aria-label",option+"增加一票");plus.addEventListener("click",function(){state.polls[p][o]+=1;save();renderPolls();});controls.append(minus,plus);
+      row.append(meta,track,controls);list.appendChild(row);
+    });
+  });
+  const totalB=pollTotal(1);by("pollTotalB").textContent="本投票 "+totalB+" 票";by("totalVotes").textContent=String(pollTotal(0)+totalB);
+}
+by("resetPolls").addEventListener("click",function(){if(!window.confirm("确定清空两组现场投票吗？"))return;state.polls=pollDefs.map(function(def){return def.options.map(function(){return 0;});});save();renderPolls();toast("现场投票已清空");});
+by("toggleEvidence").addEventListener("click",function(){state.evidence=!state.evidence;by("pollEvidence").hidden=!state.evidence;by("toggleEvidence").textContent=state.evidence?"收起文本证据":"揭晓文本证据";});
+function renderVoices(){
+  const wall=by("voiceWall");wall.replaceChildren();
+  if(!state.voices.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="观点墙还是空的。\n记录一位观众的关键词或短句，让诗意被看见。";wall.appendChild(empty);return;}
+  state.voices.forEach(function(text,index){
+    const card=document.createElement("article");card.className="voice-note";
+    const label=document.createElement("small");label.textContent="观众观点 "+String(index+1).padStart(2,"0");
+    const content=document.createElement("p");content.textContent=text;
+    const remove=document.createElement("button");remove.type="button";remove.className="remove-note";remove.textContent="移除";remove.addEventListener("click",function(){state.voices.splice(index,1);save();renderVoices();});
+    card.append(label,content,remove);wall.appendChild(card);
+  });
+}
+by("voiceInput").addEventListener("input",function(){by("voiceCharCount").textContent=by("voiceInput").value.length+" / 40";});
+by("voiceForm").addEventListener("submit",function(event){event.preventDefault();const input=by("voiceInput"),text=input.value.trim();if(!text){toast("请先记录一位观众的观点");return;}if(state.voices.length>=60){toast("观点墙已满，请先导出记录");return;}state.voices.push(text);input.value="";by("voiceCharCount").textContent="0 / 40";save();renderVoices();toast("观点已贴上墙");});
+document.querySelectorAll(".chip").forEach(function(chip){chip.addEventListener("click",function(){by("voiceInput").value=chip.textContent;by("voiceCharCount").textContent=chip.textContent.length+" / 40";by("voiceInput").focus();});});
+by("clearVoices").addEventListener("click",function(){if(!state.voices.length){toast("观点墙目前为空");return;}if(!window.confirm("确定清空观点墙上的全部内容吗？"))return;state.voices=[];save();renderVoices();toast("观点墙已清空");});
+document.querySelectorAll(".tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".tab").forEach(function(node){node.classList.remove("active");});document.querySelectorAll(".panel").forEach(function(node){node.classList.remove("active");});tab.classList.add("active");by(tab.dataset.panel).classList.add("active");resetTimer();});});
+by("fullscreenBtn").addEventListener("click",function(){
+  if(document.fullscreenElement){document.exitFullscreen().catch(function(){toast("无法退出全屏");});return;}
+  if(!document.documentElement.requestFullscreen){toast("当前浏览器不支持全屏");return;}
+  document.documentElement.requestFullscreen().catch(function(){toast("当前浏览器未允许全屏");});
+});
+document.addEventListener("fullscreenchange",function(){by("fullscreenBtn").textContent=document.fullscreenElement?"退出全屏":"全屏投屏";});
+by("exportRecords").addEventListener("click",function(){
+  const lines=["《山居秋暝》观众互动记录","导出时间："+new Date().toLocaleString("zh-CN"),"","一、诗意辨析","得分："+score()+" / "+questions.length];
+  questions.forEach(function(item,i){const answer=state.answers[i];lines.push((i+1)+". "+item.type+"："+(answer===null?"未作答":letters[answer]+" "+item.options[answer])+"；正确答案："+letters[item.correct]);});
+  lines.push("","二、观众投票");pollDefs.forEach(function(def,p){lines.push("投票 "+(p===0?"A":"B"));def.options.forEach(function(option,o){lines.push(option+"："+state.polls[p][o]+" 票");});});
+  lines.push("","三、观众观点");if(!state.voices.length)lines.push("暂无");state.voices.forEach(function(text,i){lines.push((i+1)+". "+text);});
+  const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="山居秋暝_观众互动记录.txt";document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);toast("互动记录已导出");
+});
+by("resetAll").addEventListener("click",function(){if(!window.confirm("将清空答题、投票和观点墙，确定继续吗？"))return;state.answers=Array(questions.length).fill(null);state.revealed=Array(questions.length).fill(false);state.polls=pollDefs.map(function(def){return def.options.map(function(){return 0;});});state.voices=[];state.current=0;state.evidence=false;by("pollEvidence").hidden=true;by("toggleEvidence").textContent="揭晓文本证据";by("resultBox").hidden=true;save();renderQuestion();renderPolls();renderVoices();toast("全部互动已重置");});
+document.addEventListener("keydown",function(event){
+  if(event.target instanceof HTMLTextAreaElement||event.target instanceof HTMLInputElement)return;
+  if(!by("quizPanel").classList.contains("active"))return;
+  const index=letters.indexOf(event.key.toUpperCase());if(index>=0&&index<questions[state.current].options.length){event.preventDefault();chooseAnswer(index);}
+  if(event.key==="ArrowLeft"&&state.current>0){state.current-=1;renderQuestion();}
+  if(event.key==="ArrowRight"){event.preventDefault();by("nextQuestion").click();}
+});
+renderQuestion();renderPolls();renderVoices();
+})();
+</script>
+</body>
+</html>
