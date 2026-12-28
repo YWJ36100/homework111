@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="《山居秋暝》古诗互动微课：循诗入画，读懂动静相衬。">
+<title>山居秋暝 · 诗境实验室</title>
+<style>
+:root{
+  --paper:#F2EDDF;
+  --paper-2:#FBF7EC;
+  --paper-3:#FFFDF6;
+  --ink:#1F2E29;
+  --ink-2:#3A4F47;
+  --muted:#6B7F75;
+  --pine:#2E5547;
+  --pine-deep:#1D3A32;
+  --moss:#7E9C8B;
+  --line:rgba(46,85,71,.14);
+  --line-strong:rgba(46,85,71,.28);
+  --gold:#C49A56;
+  --clay:#B0563B;
+  --shadow:0 30px 70px -38px rgba(24,52,44,.5);
+  --radius:22px;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi","FangSong",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --mono:"Cascadia Code","Consolas","SFMono-Regular",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font:16px/1.75 var(--sans);overflow-x:hidden;
+  background:
+    radial-gradient(1100px 620px at 88% -8%, #E7E1CB 0%, transparent 62%),
+    radial-gradient(900px 520px at -8% 28%, #E2E9DC 0%, transparent 58%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+header,main,footer{position:relative;z-index:1}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:13px clamp(18px,4vw,44px);
+  background:rgba(242,237,223,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;background:var(--pine-deep);color:#F6EFD9;
+  display:grid;place-items:center;font-family:var(--kai);font-size:19px;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.3}
+.brand-text strong{font-family:var(--serif);font-size:16px;letter-spacing:.12em}
+.brand-text small{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.topnav{display:flex;gap:4px}
+.topnav a{
+  text-decoration:none;color:var(--ink-2);font-size:14px;padding:8px 14px;border-radius:99px;
+  transition:background .25s,color .25s;
+}
+.topnav a span{font-family:var(--serif);color:var(--moss);margin-right:6px;font-size:12px}
+.topnav a:hover{background:rgba(46,85,71,.08)}
+.topnav a.active{background:var(--pine);color:#F7F2E3}
+.topnav a.active span{color:rgba(247,242,227,.65)}
+
+main{width:min(1200px,100%);margin:0 auto;padding:0 clamp(18px,3.4vw,40px)}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;margin-top:26px;border-radius:28px;overflow:hidden;isolation:isolate;
+  min-height:clamp(500px,62vh,620px);display:flex;align-items:center;
+  background:#26443E;box-shadow:var(--shadow);
+}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(242,237,223,.95) 0%,rgba(242,237,223,.9) 28%,rgba(242,237,223,.55) 48%,rgba(242,237,223,.05) 70%,transparent 100%);
+}
+.hero-inner{position:relative;padding:clamp(28px,5vw,64px);max-width:640px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;
+  color:var(--pine);margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.hero .dynasty{font-family:var(--kai);font-size:16px;color:var(--ink-2);letter-spacing:.2em;margin:0 0 4px}
+.hero h1{
+  font-family:var(--kai);font-weight:400;font-size:clamp(54px,8vw,104px);line-height:1.08;
+  letter-spacing:.1em;margin:0 0 12px;color:var(--ink);
+}
+.hero .sub{font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);letter-spacing:.14em;color:var(--ink-2);margin:0 0 22px}
+.question{
+  display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--gold);
+  padding:6px 0 6px 14px;margin:0 0 26px;
+}
+.question small{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.question span{font-family:var(--kai);font-size:clamp(18px,2vw,23px);color:var(--pine-deep);letter-spacing:.04em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500;
+  border:1px solid var(--line-strong);background:var(--paper-3);color:var(--pine-deep);
+  padding:11px 20px;border-radius:99px;cursor:pointer;text-decoration:none;line-height:1.4;
+  transition:transform .2s,background .25s,color .25s,border-color .25s,box-shadow .25s;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--pine);box-shadow:0 10px 24px -14px rgba(29,58,50,.6)}
+.btn.primary{background:var(--pine);color:#F7F2E3;border-color:var(--pine)}
+.btn.primary:hover{background:var(--pine-deep);border-color:var(--pine-deep)}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+
+.seal{
+  position:absolute;right:clamp(20px,4vw,46px);bottom:clamp(20px,4vw,42px);
+  width:46px;height:60px;border-radius:8px;background:var(--clay);color:#FBF1DF;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--kai);font-size:20px;line-height:1.06;transform:rotate(-4deg);
+  box-shadow:0 10px 26px -12px rgba(120,40,20,.7), inset 0 0 0 1px rgba(255,255,255,.18);
+  opacity:.94;pointer-events:none;
+}
+
+/* ---------- 学习目标 ---------- */
+.goals{
+  margin-top:20px;background:rgba(251,247,236,.82);border:1px solid var(--line);border-radius:18px;
+  padding:16px clamp(18px,3vw,28px);display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:center;
+}
+.goals-title{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--muted);
+  padding-right:24px;border-right:1px solid var(--line);line-height:1.6;white-space:nowrap;
+}
+.goal{padding:2px 22px;border-right:1px solid var(--line)}
+.goal:last-child{border-right:0}
+.goal b{display:block;font-family:var(--serif);font-size:15px;color:var(--pine-deep);margin-bottom:1px;letter-spacing:.04em}
+.goal b i{font-style:normal;color:var(--gold);margin-right:8px;font-size:12px}
+.goal span{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* ---------- 通用区块 ---------- */
+section.block{margin-top:clamp(56px,8vw,96px);scroll-margin-top:78px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:24px}
+.sec-num{
+  font-family:var(--serif);font-weight:600;font-size:clamp(46px,6vw,72px);line-height:.85;
+  color:transparent;-webkit-text-stroke:1px rgba(46,85,71,.36);letter-spacing:.02em;
+}
+.sec-title h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,34px);letter-spacing:.1em;margin:0 0 4px}
+.sec-title p{margin:0;color:var(--muted);font-size:14px;letter-spacing:.04em}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,253,246,.97),rgba(251,247,236,.97));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(20px,2.6vw,30px);box-shadow:0 18px 50px -40px rgba(24,52,44,.5);
+}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.kicker{font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.kicker::before{content:"";display:inline-block;width:16px;height:1px;background:var(--gold);vertical-align:middle;margin-right:8px}
+.hint{font-size:12px;color:var(--moss);letter-spacing:.06em}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.1s}
+
+/* ---------- 01 读诗寻景 ---------- */
+.read-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:20px;align-items:stretch}
+.poem{display:flex;flex-direction:column;gap:2px}
+.verse-btn{
+  display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;color:var(--ink);
+  background:transparent;border:0;border-left:3px solid transparent;border-radius:0 12px 12px 0;
+  padding:12px 16px 12px 18px;cursor:pointer;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.verse-btn:hover{background:rgba(46,85,71,.055);transform:translateX(3px)}
+.verse-btn .v-tag{font-size:11px;letter-spacing:.16em;color:var(--moss)}
+.verse-btn .v-text{font-family:var(--kai);font-size:clamp(21px,2.2vw,27px);letter-spacing:.06em;line-height:1.5}
+.verse-btn.active{background:linear-gradient(90deg,rgba(46,85,71,.11),rgba(46,85,71,.015));border-left-color:var(--pine)}
+.verse-btn.active .v-tag{color:var(--pine)}
+.verse-btn.active .v-text{color:var(--pine-deep)}
+
+.note-card{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFFDF6,#F4F0E2)}
+.note-card::after{
+  content:"诗";position:absolute;right:-12px;bottom:-46px;font-family:var(--kai);
+  font-size:190px;color:rgba(46,85,71,.045);line-height:1;pointer-events:none;
+}
+.note-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;font-size:12px;letter-spacing:.14em;color:var(--pine);background:rgba(46,85,71,.09);padding:5px 12px;border-radius:99px}
+.note-idx{font-family:var(--serif);font-size:12px;color:var(--moss);letter-spacing:.14em}
+.note-verse{font-family:var(--kai);font-size:clamp(23px,2.6vw,32px);line-height:1.5;letter-spacing:.06em;margin:0 0 14px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.chips-label{font-size:11px;letter-spacing:.18em;color:var(--gold);margin-right:2px}
+.chip{
+  font-family:var(--kai);font-size:16px;letter-spacing:.06em;color:var(--ink-2);
+  background:var(--paper-3);border:1px solid var(--line-strong);padding:2px 12px;border-radius:8px;line-height:1.6;
+}
+.note-text{font-size:16px;line-height:1.95;color:var(--ink-2);margin:0 0 18px}
+.note-tip{border-left:2px solid var(--gold);background:rgba(196,154,86,.09);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 20px}
+.note-tip b{display:block;font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:600;margin-bottom:2px}
+.note-tip p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.note-card .btn{position:relative;z-index:1}
+
+/* ---------- 02 诗境实验室 ---------- */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.9fr);gap:20px;align-items:start}
+.scene-wrap{
+  position:relative;border-radius:24px;overflow:hidden;background:#1B3631;aspect-ratio:1000/560;
+  border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);
+}
+.scene-wrap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene-badge,.state-badge{
+  position:absolute;top:14px;font-size:11.5px;letter-spacing:.12em;padding:5px 11px;border-radius:99px;
+  background:rgba(15,33,29,.5);color:#E9F0E4;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.14);line-height:1.5;
+}
+.scene-badge{left:14px}
+.state-badge{right:14px;display:inline-flex;align-items:center;gap:6px}
+.state-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#8FD3B4;box-shadow:0 0 0 3px rgba(143,211,180,.22)}
+.state-badge.still::before{background:#E3C27F;box-shadow:0 0 0 3px rgba(227,194,127,.2)}
+.scene-caption{
+  position:absolute;left:14px;bottom:12px;font-size:11.5px;letter-spacing:.06em;color:rgba(233,240,228,.8);
+  background:rgba(15,33,29,.42);padding:4px 10px;border-radius:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+
+.controls{position:sticky;top:82px}
+.control{padding:11px 0 12px;border-bottom:1px dashed var(--line)}
+.control-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.control-head label{font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:.04em}
+.control-head output{font-family:var(--serif);font-size:14px;color:var(--pine);font-variant-numeric:tabular-nums}
+.control-hint{margin:0;font-size:12px;color:var(--muted);letter-spacing:.02em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:2px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--pine) var(--fill,50%),#D6DCD0 var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;
+  background:var(--paper-3);border:2px solid var(--pine);box-shadow:0 3px 8px -2px rgba(29,58,50,.45);
+  transition:transform .15s;
+}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:#D6DCD0}
+input[type=range]::-moz-range-progress{height:5px;border-radius:99px;background:var(--pine)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--paper-3);border:2px solid var(--pine)}
+
+.btn-row{display:flex;gap:10px;margin:16px 0 12px}
+.btn-row .btn{flex:1;padding:10px 12px}
+.focus-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.focus-chip{font-size:12.5px;color:var(--ink-2);background:rgba(46,85,71,.07);padding:6px 12px;border-radius:10px;line-height:1.5}
+.focus-chip b{color:var(--pine-deep);font-weight:600}
+.link-btn{font-size:12.5px;color:var(--pine);background:none;border:0;border-bottom:1px solid rgba(46,85,71,.35);padding:0 0 2px;cursor:pointer;white-space:nowrap}
+.link-btn:hover{color:var(--pine-deep)}
+
+.code-details{border-top:1px solid var(--line);padding-top:12px}
+.code-details summary{
+  cursor:pointer;font-size:13px;color:var(--pine);letter-spacing:.08em;list-style:none;
+  display:flex;align-items:center;gap:8px;
+}
+.code-details summary::-webkit-details-marker{display:none}
+.code-details summary::before{
+  content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;
+  border:1px solid var(--line-strong);font-size:12px;line-height:1;color:var(--pine);
+}
+.code-details[open] summary::before{content:"−"}
+.code-details pre{
+  margin:12px 0 0;padding:15px 17px;border-radius:14px;background:#1C3832;color:#DCE9DC;
+  font:12.5px/1.8 var(--mono);white-space:pre-wrap;overflow:auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.c{color:#8CA79A}.k{color:#F0C27B}.s{color:#BFD8A8}.n{color:#E8A87C}.f{color:#9CD1C4}
+
+/* 场景中的聚焦与明暗（仅实验区） */
+#labScene .g{transition:opacity .6s ease}
+#labScene[data-focus="0"] .g,#labScene[data-focus="1"] .g,#labScene[data-focus="2"] .g{opacity:.18}
+#labScene[data-focus="0"] .fx-0,#labScene[data-focus="1"] .fx-1,#labScene[data-focus="2"] .fx-2{opacity:1}
+#labScene[data-focus="3"] .g{opacity:1}
+.warm{opacity:0;transition:opacity .6s ease}
+#heroScene .warm{opacity:.55}
+#labScene[data-focus="3"] .warm{opacity:1}
+
+/* ---------- 03 诗意辨析 ---------- */
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:20px;align-items:start}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.score{font-size:13px;color:var(--pine);font-weight:600;letter-spacing:.06em}
+.progress{height:4px;border-radius:99px;background:rgba(46,85,71,.12);overflow:hidden;margin-bottom:22px}
+.progress span{display:block;height:100%;width:33.33%;border-radius:99px;background:linear-gradient(90deg,var(--pine),var(--moss));transition:width .5s cubic-bezier(.4,0,.2,1)}
+.q-meta{font-size:12px;letter-spacing:.16em;color:var(--moss);margin:0 0 8px}
+#question{font-family:var(--serif);font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.6;margin:0 0 18px;color:var(--ink);letter-spacing:.02em}
+.answers{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.answer{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-size:15px;color:var(--ink);
+  background:var(--paper-3);border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.answer:hover:not(:disabled){border-color:var(--pine);transform:translateX(3px)}
+.answer:disabled{cursor:default}
+.answer .letter{
+  flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:13px;background:rgba(46,85,71,.09);color:var(--pine);
+  transition:background .2s,color .2s;
+}
+.answer .mark{margin-left:auto;font-size:12.5px;font-weight:600;opacity:0;transition:opacity .2s;white-space:nowrap}
+.answer.correct{background:#E6F0E3;border-color:#6E9A82}
+.answer.correct .letter{background:var(--pine);color:#F7F2E3}
+.answer.correct .mark{opacity:1;color:var(--pine)}
+.answer.wrong{background:#F8E8E0;border-color:#C98E77}
+.answer.wrong .letter{background:var(--clay);color:#FBF1DF}
+.answer.wrong .mark{opacity:1;color:var(--clay)}
+.answer.muted{opacity:.55}
+.feedback{
+  min-height:66px;border-radius:14px;padding:12px 16px;font-size:14.5px;line-height:1.75;
+  background:rgba(46,85,71,.05);border-left:3px solid var(--line-strong);color:var(--ink-2);
+  margin-bottom:16px;transition:background .3s,border-color .3s;
+}
+.feedback.ok{background:#E9F2E5;border-left-color:#5F9279}
+.feedback.no{background:#F9EBE4;border-left-color:var(--clay)}
+.feedback b{display:block;font-size:13px;letter-spacing:.1em;margin-bottom:2px}
+.feedback.ok b{color:var(--pine)}
+.feedback.no b{color:var(--clay)}
+.quiz-foot{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+
+.summary{text-align:center;padding:14px 0 4px}
+.summary .ring{
+  width:118px;height:118px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--pine) var(--pct,66%),rgba(46,85,71,.12) 0);
+}
+.summary .ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--paper-3)}
+.summary .ring b{position:relative;font-family:var(--serif);font-size:30px;color:var(--pine-deep)}
+.summary .ring b small{font-size:14px;color:var(--muted);font-weight:400}
+.summary h3{font-family:var(--serif);font-size:22px;margin:0 0 8px;letter-spacing:.06em}
+.summary p{color:var(--muted);font-size:14.5px;margin:0 auto 20px;max-width:420px}
+
+.transfer-card{background:linear-gradient(165deg,#24473D,#1B362F);color:#EDF2E4;border:0}
+.transfer-card .kicker{color:rgba(237,242,228,.62)}
+.transfer-card .kicker::before{background:var(--gold)}
+.transfer-card h3{font-family:var(--serif);font-size:21px;margin:10px 0 8px;letter-spacing:.06em;color:#F7F2E3}
+.transfer-card p{font-size:14px;color:rgba(237,242,228,.8);margin:0 0 18px;line-height:1.8}
+.rubric{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.rubric li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px}
+.rubric b{color:#F0C27B;font-family:var(--serif);font-size:14px}
+.transfer-card .tiny{font-size:12px;color:rgba(237,242,228,.55);margin:0}
+
+/* ---------- 页脚 ---------- */
+footer{
+  margin:clamp(60px,8vw,100px) auto 0;border-top:1px solid var(--line);
+  padding:26px clamp(18px,4vw,44px) 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  max-width:1200px;font-size:12.5px;color:var(--muted);line-height:1.9;
+}
+footer strong{display:block;font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.1em}
+footer .foot-meta{text-align:right}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:960px){
+  .read-grid,.lab-grid,.quiz-grid{grid-template-columns:minmax(0,1fr)}
+  .controls{position:static}
+  .card,.scene-wrap{min-width:0}
+  .goals{grid-template-columns:1fr 1fr}
+  .goals-title{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:10px;white-space:normal}
+  .goal{padding:6px 0;border-right:0}
+  .goal:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
+  .hero{min-height:540px;align-items:flex-end}
+  .hero::after{background:linear-gradient(180deg,rgba(242,237,223,.06) 0%,rgba(242,237,223,.7) 32%,rgba(242,237,223,.96) 50%,var(--paper) 100%)}
+  .hero-inner{padding:26px 24px 30px}
+  .topnav a span{display:none}
+}
+@media(max-width:640px){
+  .topnav{display:none}
+  .goals{grid-template-columns:1fr}
+  .goal,.goal:nth-child(even){padding:10px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .goal:last-child{border-bottom:0}
+  .sec-head{gap:12px}
+  .scene-wrap{aspect-ratio:4/3}
+  .seal{width:38px;height:50px;font-size:17px;right:16px;bottom:16px}
+  .hero h1{font-size:56px}
+  footer .foot-meta{text-align:left}
+  .answer .mark{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.verse-btn,.answer{transition:none}
+}
+@media print{
+  .reveal{opacity:1;transform:none}
+  .topbar{position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="山水诗课堂 首页">
+    <span class="brand-mark" aria-hidden="true">诗</span>
+    <span class="brand-text"><strong>山水诗课堂</strong><small>唐诗研习 · 互动微课</small></span>
+  </a>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#read"><span>01</span>读诗寻景</a>
+    <a href="#lab"><span>02</span>诗境实验室</a>
+    <a href="#quiz"><span>03</span>诗意辨析</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" aria-label="课程封面">
+    <svg id="heroScene" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="程序绘制的秋山、明月、松林、竹林与溪流"></svg>
+    <div class="hero-inner">
+      <div class="eyebrow">古诗 + 编程生成交互 · 网页微课</div>
+      <p class="dynasty">王维 · 唐 · 五言律诗</p>
+      <h1>山居秋暝</h1>
+      <p class="sub">循诗入画，读懂动静相衬</p>
+      <div class="question">
+        <small>核心问题</small>
+        <span>静静的山，为什么充满生机？</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#read">开始读诗</a>
+        <a class="btn" href="#lab">进入诗境实验室</a>
+      </div>
+    </div>
+    <div class="seal" aria-hidden="true"><span>诗</span><span>境</span></div>
+  </section>
+
+  <!-- 学习目标 -->
+  <section class="goals reveal" aria-label="学习目标">
+    <div class="goals-title">本课学习目标</div>
+    <div class="goal"><b><i>01</i>识别意象</b><span>圈出诗中景物，说出画面。</span></div>
+    <div class="goal"><b><i>02</i>分析动静</b><span>比较月照与泉流，理解动静相衬。</span></div>
+    <div class="goal"><b><i>03</i>体会情感</b><span>从“自可留”读出对山居的喜爱。</span></div>
+  </section>
+
+  <!-- 01 读诗寻景 -->
+  <section class="block" id="read">
+    <div class="sec-head reveal">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <div class="sec-title">
+        <h2>读诗寻景</h2>
+        <p>选择一联诗，看看诗人看到了什么、听到了什么。</p>
+      </div>
+    </div>
+    <div class="read-grid">
+      <div class="card reveal">
+        <div class="card-top"><span class="kicker">全诗 · 四联</span><span class="hint">点击诗句查看解析</span></div>
+        <div id="lines" class="poem" role="group" aria-label="诗句列表"></div>
+      </div>
+      <div class="card note-card reveal" data-delay="1">
+        <div class="note-head"><span id="noteTag" class="pill">首联 · 时空</span><span id="noteIdx" class="note-idx">01 / 04</span></div>
+        <p id="noteVerse" class="note-verse">空山新雨后，天气晚来秋。</p>
+        <div class="chips"><span class="chips-label">意象</span><span id="noteImgs" class="chips"></span></div>
+        <p id="noteText" class="note-text" aria-live="polite"></p>
+        <div class="note-tip"><b>朗读提示</b><p id="noteTip"></p></div>
+        <button type="button" id="seeLab" class="btn">在实验室中看这一联 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 诗境实验室 -->
+  <section class="block" id="lab">
+    <div class="sec-head reveal">
+      <span class="sec-num" aria-hidden="true">02</span>
+      <div class="sec-title">
+        <h2>诗境实验室</h2>
+        <p>拖动参数，观察代码实时生成的画面；再切换静景与动景，比一比。</p>
+      </div>
+    </div>
+    <div class="lab-grid">
+      <div class="scene-wrap reveal">
+        <svg id="labScene" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="可调节的程序绘制诗境：月光、松林、竹林、溪流与渔舟"></svg>
+        <span class="scene-badge">程序实时绘制 · SVG</span>
+        <span id="stateBadge" class="state-badge">动景</span>
+        <span class="scene-caption">画面为诗意示意，由代码根据参数生成</span>
+      </div>
+      <aside class="card controls reveal" data-delay="1" aria-label="诗境参数">
+        <div class="card-top"><span class="kicker">参数调节</span><span class="hint">拖动观察变化</span></div>
+
+        <div class="control">
+          <div class="control-head"><label for="light">月光亮度</label><output id="lightVal" for="light">75%</output></div>
+          <input id="light" type="range" min="10" max="100" step="1" value="75">
+          <p class="control-hint">照亮月亮、松林与水面</p>
+        </div>
+        <div class="control">
+          <div class="control-head"><label for="density">竹林密度</label><output id="densityVal" for="density">36 株</output></div>
+          <input id="density" type="range" min="0" max="80" step="1" value="36">
+          <p class="control-hint">控制右侧竹林生成的株数</p>
+        </div>
+        <div class="control">
+          <div class="control-head"><label for="speed">溪流动态</label><output id="speedVal" for="speed">3</output></div>
+          <input id="speed" type="range" min="0" max="10" step="1" value="3">
+          <p class="control-hint">数值越大水流越急，0 为静止</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="still" class="btn primary" aria-pressed="false">对比静景</button>
+          <button type="button" id="reset" class="btn">恢复初始</button>
+        </div>
+        <div class="focus-row">
+          <span id="focusChip" class="focus-chip">聚焦：全诗</span>
+          <button type="button" id="clearFocus" class="link-btn" hidden>显示全诗</button>
+        </div>
+
+        <details class="code-details">
+          <summary>查看生成逻辑</summary>
+          <pre><code><span class="c">// 1. 竹林：按“竹林密度”循环绘制</span>
+<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; density; i++) {
+  <span class="k">const</span> x = <span class="n">702</span> + (i * <span class="n">37</span>) % <span class="n">258</span>;
+  <span class="k">const</span> h = <span class="n">96</span> + (i * <span class="n">53</span>) % <span class="n">112</span>;
+  <span class="f">drawBamboo</span>(x, h);        <span class="c">// 每株独立摇摆</span>
+}
+<span class="c">// 2. 月光：控制月亮、光晕与水面亮度</span>
+moon.<span class="f">setAttribute</span>(<span class="s">'opacity'</span>, <span class="n">0.3</span> + light / <span class="n">100</span> * <span class="n">0.7</span>);
+<span class="c">// 3. 溪流：速度 → 动画周期，0 为静止</span>
+flow.<span class="f">setAttribute</span>(<span class="s">'dur'</span>, (<span class="n">7</span> / speed + <span class="n">1.2</span>) + <span class="s">'s'</span>);</code></pre>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 诗意辨析 -->
+  <section class="block" id="quiz">
+    <div class="sec-head reveal">
+      <span class="sec-num" aria-hidden="true">03</span>
+      <div class="sec-title">
+        <h2>诗意辨析</h2>
+        <p>先选出答案，再回到诗句说一说你的依据。</p>
+      </div>
+    </div>
+    <div class="quiz-grid">
+      <div class="card reveal">
+        <div class="quiz-top"><span class="kicker">课堂练习</span><span id="score" class="score">答对 0 / 3</span></div>
+        <div class="progress" role="progressbar" aria-label="练习进度" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span id="progressBar"></span></div>
+        <div id="qBody">
+          <p id="qMeta" class="q-meta">第 1 题 / 共 3 题</p>
+          <h3 id="question"></h3>
+          <div id="answers" class="answers"></div>
+          <div id="feedback" class="feedback" aria-live="polite">选择答案后查看解析。</div>
+          <div class="quiz-foot"><button type="button" id="next" class="btn primary" disabled>下一题</button></div>
+        </div>
+      </div>
+      <aside class="card transfer-card reveal" data-delay="1">
+        <span class="kicker">课后迁移</span>
+        <h3>选一句诗，写两三句话</h3>
+        <p>描绘你看到的画面，并说明它的表达效果。可以写“明月松间照”，也可以写“竹喧归浣女”。</p>
+        <ul class="rubric">
+          <li><span>准确引用诗句</span><b>1 分</b></li>
+          <li><span>描述具体意象</span><b>1 分</b></li>
+          <li><span>解释表达效果</span><b>1 分</b></li>
+        </ul>
+        <p class="tiny">允许有依据的不同理解。</p>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>
+    <strong>山居秋暝 · 诗境实验室</strong>
+    诗文：唐 · 王维《山居秋暝》
+  </div>
+  <div class="foot-meta">
+    学习目标：识别意象 · 分析动静 · 体会情感<br>
+    页面图形由 HTML / CSS / JavaScript / SVG 实时绘制，无外部资源
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= 诗句数据 ================= */
+  const VERSES = [
+    {
+      tag:'首联 · 时空', name:'首联',
+      text:'空山新雨后，天气晚来秋。',
+      imgs:['新雨','晚','秋','空山'],
+      note:'一场新雨刚停，傍晚的凉意漫上山来。“空山”不是空无一物，而是雨后山林清幽开阔、少有人迹的感受，为全诗定下清静的基调。',
+      tip:'“空山”二字读得轻而远，留下疑问：山中真的没有人吗？'
+    },
+    {
+      tag:'颔联 · 景', name:'颔联',
+      text:'明月松间照，清泉石上流。',
+      imgs:['明月','松','清泉','石'],
+      note:'月光穿过松林静静洒下，泉水在石上潺潺流过。一静一动，一光一声，清幽的山林因此有了呼吸。',
+      tip:'“照”读得轻而长，“流”读得清而活，在对比中感受动静相衬。'
+    },
+    {
+      tag:'颈联 · 人', name:'颈联',
+      text:'竹喧归浣女，莲动下渔舟。',
+      imgs:['竹','浣女','莲','渔舟'],
+      note:'先听见竹林里的喧声，再看见莲叶摇动，才推知浣女归来、渔舟顺流而下。以声响和动势写人，清幽之中添了生活的生机。',
+      tip:'先读“竹喧”“莲动”，再读“归浣女”“下渔舟”，读出由声到人、由景到人的层次。'
+    },
+    {
+      tag:'尾联 · 情', name:'尾联',
+      text:'随意春芳歇，王孙自可留。',
+      imgs:['春芳','王孙','山居'],
+      note:'春天的芳华尽可消歇，这秋日山居依然值得留下。“自可留”三字，写出了诗人对山中秋景与山居生活的喜爱与留恋。',
+      tip:'“自可留”放慢、读得笃定，读出留恋之意。'
+    }
+  ];
+
+  /* ================= 程序绘制诗境 ================= */
+  function sceneMarkup(p, o){
+    const L = o.light / 100;
+    const moving = !o.still;
+    const flowing = moving && o.speed > 0;
+    const spd = Math.max(o.speed, 0.01);
+    let s = '';
+
+    s += `<defs>
+      <linearGradient id="${p}sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#15323A"/><stop offset=".42" stop-color="#3F625D"/>
+        <stop offset=".76" stop-color="#8FA898"/><stop offset="1" stop-color="#D8CEB0"/>
+      </linearGradient>
+      <radialGradient id="${p}glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFF7DA" stop-opacity=".95"/>
+        <stop offset=".4" stop-color="#F7E8B9" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#F7E8B9" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="${p}beam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF3CF" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#FFF3CF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="${p}mist" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EEF2E6" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#EEF2E6" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#EEF2E6" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="${p}mtn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E9B91"/><stop offset="1" stop-color="#6C8B81"/></linearGradient>
+      <linearGradient id="${p}mtn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55796C"/><stop offset="1" stop-color="#466A5E"/></linearGradient>
+      <linearGradient id="${p}mtn3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#315549"/><stop offset="1" stop-color="#27483E"/></linearGradient>
+      <linearGradient id="${p}mtn4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#203F36"/><stop offset="1" stop-color="#18332C"/></linearGradient>
+      <radialGradient id="${p}vig" cx=".5" cy=".45" r=".78">
+        <stop offset=".55" stop-color="#0B1A17" stop-opacity="0"/>
+        <stop offset="1" stop-color="#0B1A17" stop-opacity=".42"/>
+      </radialGradient>
+      <radialGradient id="${p}warm" cx=".5" cy=".5" r=".62">
+        <stop offset="0" stop-color="#F6D48C" stop-opacity=".46"/>
+        <stop offset="1" stop-color="#F6D48C" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${p}haze" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#EEF2E6" stop-opacity=".72"/>
+        <stop offset="1" stop-color="#EEF2E6" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="${p}water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#A6C5B9"/>
+        <stop offset=".5" stop-color="#8FB4A7"/>
+        <stop offset="1" stop-color="#7BA296"/>
+      </linearGradient>
+    </defs>`;
+
+    /* 天空与星子 */
+    s += `<rect width="1000" height="560" fill="url(#${p}sky)"/>`;
+    for(let i = 0; i < 16; i++){
+      const x = 40 + (i * 173) % 920;
+      const y = 16 + (i * 67) % 150;
+      const r = 0.8 + (i % 3) * 0.4;
+      s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF7DC" opacity="${(0.12 + 0.4 * (1 - L)).toFixed(2)}"/>`;
+    }
+
+    /* 明月（颔联） */
+    s += `<g class="g fx-1">
+      <circle cx="764" cy="104" r="${(118 + L * 22).toFixed(1)}" fill="url(#${p}glow)" opacity="${(0.22 + 0.6 * L).toFixed(2)}"/>
+      <circle cx="764" cy="104" r="42" fill="#FFF4CE" opacity="${(0.3 + 0.7 * L).toFixed(2)}"/>
+      <circle cx="764" cy="104" r="42" fill="none" stroke="#FFFBEA" stroke-opacity=".5" stroke-width="1.2"/>
+    </g>`;
+
+    /* 远山、近山与山间雾气（首联） */
+    let mtn = '';
+    [
+      [218, 34, 0.008, 0.6, p + 'mtn1'],
+      [272, 42, 0.010, 2.2, p + 'mtn2'],
+      [330, 46, 0.013, 4.1, p + 'mtn3'],
+      [374, 38, 0.017, 5.5, p + 'mtn4']
+    ].forEach(function(row){
+      const y = row[0], amp = row[1], freq = row[2], ph = row[3], gid = row[4];
+      let d = `M0 560 L0 ${y}`;
+      for(let x = 0; x <= 1000; x += 20){
+        const yy = y - Math.sin(x * freq + ph) * amp - Math.cos(x * freq * 1.7 + ph * 1.3) * amp * 0.45;
+        d += ` L${x} ${yy.toFixed(1)}`;
+      }
+      d += ' L1000 560 Z';
+      mtn += `<path d="${d}" fill="url(#${gid})"/>`;
+    });
+    mtn += `<g opacity=".9">${moving ? `<animateTransform attributeName="transform" type="translate" values="0 0; 46 0; 0 0" dur="36s" repeatCount="indefinite"/>` : ''}<rect x="-80" y="236" width="1160" height="92" fill="url(#${p}mist)"/></g>`;
+    mtn += `<g opacity=".72">${moving ? `<animateTransform attributeName="transform" type="translate" values="0 0; -38 0; 0 0" dur="44s" repeatCount="indefinite"/>` : ''}<rect x="-60" y="304" width="1140" height="96" fill="url(#${p}mist)"/></g>`;
+    s += `<g class="g fx-0">${mtn}</g>`;
+
+    /* 月光光束（颔联） */
+    s += `<g class="g fx-1">
+      <polygon points="742,146 340,560 600,560" fill="url(#${p}beam)" opacity="${(0.16 + 0.34 * L).toFixed(2)}"/>
+      <polygon points="786,146 700,560 940,560" fill="url(#${p}beam)" opacity="${(0.12 + 0.28 * L).toFixed(2)}"/>
+    </g>`;
+
+    /* 松林（颔联） */
+    function pine(x, base, h, lean){
+      const topX = x + lean, topY = base - h;
+      let out = `<path d="M${x} ${base} Q${(x + lean * 0.4).toFixed(1)} ${(base - h * 0.55).toFixed(1)} ${topX} ${topY}" stroke="#16332C" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+      for(let k = 0; k < 6; k++){
+        const t = 0.32 + k * 0.125;
+        const cx = x + lean * t * 0.95, cy = base - h * t;
+        const w = h * (0.3 - k * 0.04);
+        out += `<path d="M${(cx - w).toFixed(1)} ${cy.toFixed(1)} Q${(cx - w * 0.35).toFixed(1)} ${(cy - 15).toFixed(1)} ${cx.toFixed(1)} ${(cy - 10).toFixed(1)} Q${(cx + w * 0.35).toFixed(1)} ${(cy - 15).toFixed(1)} ${(cx + w).toFixed(1)} ${cy.toFixed(1)} Q${(cx + w * 0.4).toFixed(1)} ${(cy + 8).toFixed(1)} ${cx.toFixed(1)} ${(cy + 4).toFixed(1)} Q${(cx - w * 0.4).toFixed(1)} ${(cy + 8).toFixed(1)} ${(cx - w).toFixed(1)} ${cy.toFixed(1)}Z" fill="#1C3D34" opacity=".96"/>`;
+      }
+      return out;
+    }
+    s += `<g class="g fx-1">
+      ${pine(286, 414, 168, 10)}
+      ${pine(352, 434, 132, -8)}
+      ${pine(238, 448, 118, -6)}
+      ${pine(416, 454, 96, 6)}
+    </g>`;
+
+    /* 溪流、流水与山石（颔联）：由中线向两侧展开成河面 */
+    const riverPts = [[640, 348], [614, 370], [632, 398], [590, 432], [544, 462], [522, 500], [482, 530], [430, 560]];
+    const riverW = [6, 16, 28, 40, 50, 60, 74, 100];
+    const samples = [];
+    for(let i = 0; i < riverPts.length - 1; i++){
+      const p0 = riverPts[Math.max(i - 1, 0)], p1 = riverPts[i], p2 = riverPts[i + 1], p3 = riverPts[Math.min(i + 2, riverPts.length - 1)];
+      for(let t = 0; t < 1; t += 0.125){
+        const t2 = t * t, t3 = t2 * t;
+        const x = 0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+        const y = 0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+        samples.push({ x:x, y:y, w: riverW[i] + (riverW[i + 1] - riverW[i]) * t });
+      }
+    }
+    samples.push({ x:430, y:560, w:100 });
+    function bandPath(k){
+      let left = '', right = '';
+      samples.forEach(function(pt, i){
+        const hw = pt.w * k / 2;
+        left += (i ? ' L' : 'M') + (pt.x - hw).toFixed(1) + ' ' + pt.y.toFixed(1);
+        right = ' L' + (pt.x + hw).toFixed(1) + ' ' + pt.y.toFixed(1) + right;
+      });
+      return left + right + ' Z';
+    }
+    let centerD = '';
+    samples.forEach(function(pt, i){ centerD += (i ? ' L' : 'M') + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1); });
+
+    let water = `
+      <path d="${bandPath(1)}" fill="url(#${p}water)" opacity=".9"/>
+      <path d="${bandPath(1)}" fill="none" stroke="#6E9185" stroke-width="1.2" opacity=".5"/>
+      <path d="${bandPath(0.42)}" fill="#DCEDE3" opacity="${(0.14 + 0.24 * L).toFixed(2)}"/>`;
+    if(flowing){
+      const d1 = (7 / spd + 1.2).toFixed(2);
+      const d2 = (9 / spd + 1.4).toFixed(2);
+      water += `<path d="${centerD}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 40" opacity="${(0.2 + 0.34 * L).toFixed(2)}"><animate attributeName="stroke-dashoffset" from="0" to="-50" dur="${d1}s" repeatCount="indefinite"/></path>`;
+      water += `<path d="${centerD}" fill="none" stroke="#EAF6EF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 46" opacity="${(0.15 + 0.26 * L).toFixed(2)}"><animate attributeName="stroke-dashoffset" from="-16" to="-67" dur="${d2}s" repeatCount="indefinite"/></path>`;
+      [[621, 392, 10], [579, 436, 15], [537, 474, 20], [500, 514, 24]].forEach(function(pt, i){
+        const dur = (3.6 / spd + 0.8).toFixed(1);
+        water += `<path d="M${pt[0] - pt[2]} ${pt[1]} q${pt[2]} 4 ${pt[2] * 2} 0" fill="none" stroke="#E8F4EC" stroke-width="1.5" opacity=".45"><animate attributeName="opacity" values=".08;.7;.08" dur="${dur}s" begin="-${(i * 0.5).toFixed(1)}s" repeatCount="indefinite"/></path>`;
+      });
+    }
+    [[608, 386, 7, 3.5], [588, 450, 8, 4], [508, 494, 10, 4.5], [496, 532, 11, 5]].forEach(function(r){
+      const x = r[0], y = r[1], rx = r[2], ry = r[3];
+      water += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#3E5D53"/><ellipse cx="${(x - rx * 0.2).toFixed(1)}" cy="${(y - ry * 0.35).toFixed(1)}" rx="${(rx * 0.55).toFixed(1)}" ry="${(ry * 0.35).toFixed(1)}" fill="#93AFA3" opacity=".7"/>`;
+    });
+    water += `<ellipse cx="634" cy="350" rx="86" ry="30" fill="url(#${p}haze)"/>`;
+    s += `<g class="g fx-1">${water}</g>`;
+
+    /* 莲叶（颈联） */
+    let lotus = '';
+    [[560, 502, 15], [592, 520, 13], [528, 534, 17]].forEach(function(item, i){
+      const x = item[0], y = item[1], r = item[2];
+      const anim = moving ? `<animateTransform attributeName="transform" type="rotate" values="-2 ${x} ${y};2 ${x} ${y};-2 ${x} ${y}" dur="${5 + i}s" repeatCount="indefinite"/>` : '';
+      lotus += `<g>${anim}<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * 0.42).toFixed(1)}" fill="#2F5A4A" opacity=".92"/><path d="M${x} ${y} l${(r * 0.8).toFixed(1)} ${(-r * 0.15).toFixed(1)}" stroke="#4E7A66" stroke-width="1.4"/></g>`;
+    });
+    s += `<g class="g fx-2">${lotus}</g>`;
+
+    /* 渔舟（颈联） */
+    const boatAnim = flowing ? `<animateTransform attributeName="transform" type="translate" values="0 0; -16 8; 0 0" dur="${(16 / spd + 4).toFixed(1)}s" repeatCount="indefinite"/>` : '';
+    s += `<g class="g fx-2" transform="translate(584 434) scale(.82)">
+      <g>${boatAnim}
+        <ellipse cx="0" cy="9" rx="30" ry="5" fill="#0E2420" opacity=".35"/>
+        <path d="M-28 0 Q0 12 28 0 L21 9 Q0 15 -21 9 Z" fill="#16302A"/>
+        <path d="M-10 0 Q-6 -16 6 -16 Q16 -16 12 0 Z" fill="#23443B"/>
+        <path d="M18 0 L26 -26" stroke="#16302A" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="26" cy="-26" r="3" fill="#F3C56B"/>
+        <circle cx="26" cy="-26" r="11" fill="#F3C56B" opacity=".22"/>
+        <path d="M-28 2 Q0 12 28 2" stroke="#6E9184" stroke-width="1.2" fill="none" opacity=".7"/>
+      </g>
+    </g>`;
+
+    /* 竹林（颈联，随密度参数生成） */
+    let bamboo = '';
+    const bCols = ['#1F4037', '#2A5445', '#37624F'];
+    for(let i = 0; i < o.density; i++){
+      const x = 702 + (i * 37) % 258;
+      const base = 388 + (i * 29) % 42;
+      const h = 88 + (i * 53) % 104;
+      const lean = ((i * 7) % 9 - 4) * 1.3;
+      const topX = x + lean, topY = base - h;
+      let stem = `M${x} ${base} Q${(x + lean * 0.3).toFixed(1)} ${(base - h * 0.5).toFixed(1)} ${topX.toFixed(1)} ${topY.toFixed(1)}`;
+      for(let k = 1; k <= 3; k++){
+        const t = k / 4;
+        const nx = x + lean * t * 0.9, ny = base - h * t;
+        stem += ` M${(nx - 5).toFixed(1)} ${ny.toFixed(1)} h10`;
+      }
+      let leaves = '';
+      for(let k = 0; k < 7; k++){
+        const ly = topY + 2 + k * 5 + (i * 7) % 11;
+        const lx = topX + (k % 2 ? 2 : -1);
+        const len = 20 + ((i * 11 + k * 7) % 14);
+        const dir = k % 2 ? 1 : -1;
+        leaves += ` M${lx.toFixed(1)} ${ly.toFixed(1)} q${(dir * len * 0.55).toFixed(1)} ${(-len * 0.46).toFixed(1)} ${(dir * len).toFixed(1)} ${(-len * 0.1).toFixed(1)}`;
+      }
+      const a = (1.1 + (i % 3) * 0.35).toFixed(1);
+      const dur = (4.2 + (i % 5) * 0.7).toFixed(1);
+      const anim = moving ? `<animateTransform attributeName="transform" type="rotate" values="-${a} ${x} ${base};${a} ${x} ${base};-${a} ${x} ${base}" dur="${dur}s" begin="-${((i % 7) * 0.4).toFixed(1)}s" repeatCount="indefinite"/>` : '';
+      bamboo += `<g>${anim}<path d="${stem}" fill="none" stroke="${bCols[i % 3]}" stroke-width="${(2.8 + (i % 3) * 0.6).toFixed(1)}" stroke-linecap="round" opacity=".92"/><path d="${leaves}" fill="none" stroke="#2C5847" stroke-width="2.2" stroke-linecap="round" opacity=".88"/></g>`;
+    }
+    s += `<g class="g fx-2">${bamboo}</g>`;
+
+    /* 飘落的秋叶 */
+    if(moving){
+      const leafCols = ['#C98B4B', '#B4573C', '#D2A45C'];
+      for(let i = 0; i < 5; i++){
+        const x = 160 + (i * 197) % 680;
+        const y = 60 + (i * 83) % 120;
+        const dur = (9 + (i % 4) * 2.5).toFixed(1);
+        s += `<g class="g" opacity=".75"><g><animateTransform attributeName="transform" type="translate" values="0 0; ${24 + (i % 3) * 10} ${180 + (i % 2) * 40}" dur="${dur}s" begin="-${(i * 1.7).toFixed(1)}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0; 160; 320" dur="${(dur * 0.6).toFixed(1)}s" repeatCount="indefinite"/><path d="M0 0 q7 -5 13 0 q-6 6 -13 0Z" fill="${leafCols[i % 3]}"/></g></g></g>`;
+      }
+    }
+
+    /* 夜色明暗、暖光与暗角 */
+    s += `<rect width="1000" height="560" fill="#0A1A17" opacity="${((1 - L) * 0.34).toFixed(2)}" pointer-events="none"/>`;
+    s += `<rect class="warm" width="1000" height="560" fill="url(#${p}warm)" pointer-events="none"/>`;
+    s += `<rect width="1000" height="560" fill="url(#${p}vig)" pointer-events="none"/>`;
+    return s;
+  }
+
+  /* ================= 首屏场景 ================= */
+  $('#heroScene').innerHTML = sceneMarkup('h', { light:82, density:24, speed:3, still:false, focus:-1 });
+
+  /* ================= 01 读诗寻景 ================= */
+  let current = 0;
+  function selectVerse(i){
+    current = i;
+    $$('#lines .verse-btn').forEach(function(b, j){
+      const on = i === j;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const v = VERSES[i];
+    $('#noteTag').textContent = v.tag;
+    $('#noteIdx').textContent = '0' + (i + 1) + ' / 04';
+    $('#noteVerse').textContent = v.text;
+    $('#noteText').textContent = v.note;
+    $('#noteTip').textContent = v.tip;
+    $('#noteImgs').innerHTML = v.imgs.map(function(x){ return '<span class="chip">' + x + '</span>'; }).join('');
+  }
+  VERSES.forEach(function(v, i){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'verse-btn';
+    b.innerHTML = '<span class="v-tag">' + v.tag + '</span><span class="v-text">' + v.text + '</span>';
+    b.addEventListener('click', function(){ selectVerse(i); });
+    $('#lines').appendChild(b);
+  });
+  selectVerse(0);
+
+  /* ================= 02 诗境实验室 ================= */
+  const DEFAULTS = { light:75, density:36, speed:3, still:false, focus:-1 };
+  const state = Object.assign({}, DEFAULTS);
+  const lab = $('#labScene');
+  const fmt = {
+    light: function(v){ return v + '%'; },
+    density: function(v){ return v + ' 株'; },
+    speed: function(v){ return v === 0 ? '0 · 静止' : String(v); }
+  };
+  function paintRange(el){
+    const min = +el.min, max = +el.max;
+    el.style.setProperty('--fill', ((el.value - min) / (max - min) * 100).toFixed(1) + '%');
+  }
+  ['light', 'density', 'speed'].forEach(function(id){
+    const el = $('#' + id);
+    const out = $('#' + id + 'Val');
+    el.addEventListener('input', function(){
+      state[id] = +el.value;
+      out.textContent = fmt[id](+el.value);
+      paintRange(el);
+      renderLab();
+    });
+    el.value = state[id];
+    out.textContent = fmt[id](state[id]);
+    paintRange(el);
+  });
+
+  function renderLab(){
+    lab.innerHTML = sceneMarkup('l', state);
+    if(state.focus >= 0) lab.setAttribute('data-focus', String(state.focus));
+    else lab.removeAttribute('data-focus');
+
+    const badge = $('#stateBadge');
+    badge.textContent = state.still ? '静景 · 已暂停' : (state.speed === 0 ? '动景 · 溪流静止' : '动景');
+    badge.classList.toggle('still', state.still);
+
+    const stillBtn = $('#still');
+    stillBtn.textContent = state.still ? '恢复动态' : '对比静景';
+    stillBtn.setAttribute('aria-pressed', state.still ? 'true' : 'false');
+
+    const chip = $('#focusChip');
+    const clear = $('#clearFocus');
+    if(state.focus >= 0){
+      const v = VERSES[state.focus];
+      chip.innerHTML = '聚焦：<b>' + v.name + ' · ' + v.text + '</b>';
+      clear.hidden = false;
+    } else {
+      chip.textContent = '聚焦：全诗';
+      clear.hidden = true;
+    }
+  }
+  renderLab();
+
+  $('#still').addEventListener('click', function(){
+    state.still = !state.still;
+    renderLab();
+  });
+  $('#reset').addEventListener('click', function(){
+    Object.assign(state, DEFAULTS);
+    ['light', 'density', 'speed'].forEach(function(id){
+      const el = $('#' + id);
+      el.value = state[id];
+      $('#' + id + 'Val').textContent = fmt[id](state[id]);
+      paintRange(el);
+    });
+    renderLab();
+  });
+  $('#clearFocus').addEventListener('click', function(){
+    state.focus = -1;
+    renderLab();
+  });
+  $('#seeLab').addEventListener('click', function(){
+    state.focus = current;
+    renderLab();
+    $('#lab').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' });
+  });
+
+  /* ================= 03 诗意辨析 ================= */
+  const QUIZ = [
+    { q:'“明月松间照，清泉石上流”主要运用了什么表达特点？',
+      a:['动静相衬','纯粹议论','夸张叙事'], c:0,
+      e:'月照是静，泉流是动；一静一动相互映衬，山林的清幽更显生动。' },
+    { q:'“竹喧”“莲动”在诗中有什么作用？',
+      a:['说明春天到了','借声响和动势写出人的活动','说明山中空无一人'], c:1,
+      e:'先闻竹喧、见莲动，再推知浣女归来、渔舟顺下，以声与动写出山居的生活气息。' },
+    { q:'尾联“随意春芳歇，王孙自可留”主要表达了什么？',
+      a:['对山居生活的喜爱与留恋','急于离开山林','对秋景的厌倦'], c:0,
+      e:'春芳虽歇，秋景仍美；“自可留”正表达诗人对山居生活的欣赏与留恋。' }
+  ];
+  const picked = [null, null, null];
+  let qi = 0;
+  const qBody = $('#qBody');
+  const QUIZ_HTML = qBody.innerHTML;
+
+  function score(){ return picked.filter(function(p, i){ return p === QUIZ[i].c; }).length; }
+  function showFeedback(ok, text){
+    const fb = $('#feedback');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<b>' + (ok ? '回答正确' : '再想一想') + '</b>' + text;
+  }
+  function renderQuiz(){
+    const item = QUIZ[qi];
+    $('#qMeta').textContent = '第 ' + (qi + 1) + ' 题 / 共 ' + QUIZ.length + ' 题';
+    $('#question').textContent = item.q;
+    $('#score').textContent = '答对 ' + score() + ' / ' + QUIZ.length;
+    $('#progressBar').style.width = ((qi + 1) / QUIZ.length * 100) + '%';
+    const prog = $('.progress');
+    if(prog) prog.setAttribute('aria-valuenow', String(qi + 1));
+    const fb = $('#feedback');
+    fb.className = 'feedback';
+    fb.textContent = '选择答案后查看解析。';
+
+    const box = $('#answers');
+    box.innerHTML = '';
+    item.a.forEach(function(text, idx){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'answer';
+      b.innerHTML = '<span class="letter">' + 'ABC'[idx] + '</span><span class="a-text">' + text + '</span><span class="mark"></span>';
+      if(picked[qi] !== null){
+        b.disabled = true;
+        if(idx === item.c){ b.classList.add('correct'); b.querySelector('.mark').textContent = '✓ 正确答案'; }
+        else if(idx === picked[qi]){ b.classList.add('wrong'); b.querySelector('.mark').textContent = '✗ 你的选择'; }
+        else { b.classList.add('muted'); }
+      } else {
+        b.addEventListener('click', function(){ choose(idx); });
+      }
+      box.appendChild(b);
+    });
+    if(picked[qi] !== null) showFeedback(picked[qi] === item.c, item.e);
+    const next = $('#next');
+    next.textContent = qi === QUIZ.length - 1 ? '查看学习小结' : '下一题';
+    next.disabled = picked[qi] === null;
+  }
+  function choose(idx){
+    if(picked[qi] !== null) return;
+    picked[qi] = idx;
+    renderQuiz();
+  }
+  function showSummary(){
+    const s = score(), total = QUIZ.length;
+    const pct = Math.round(s / total * 100);
+    const msg = s === total
+      ? '三题全对，你已经能用诗句说明动静相衬了。'
+      : (s >= 2 ? '再回看错题的解析，把依据说清楚就更好了。' : '建议回到“读诗寻景”和“诗境实验室”再看一遍。');
+    qBody.innerHTML =
+      '<div class="summary">' +
+        '<div class="ring" style="--pct:' + pct + '%"><b>' + s + '<small> / ' + total + '</small></b></div>' +
+        '<h3>' + (s === total ? '全对！' : '练习完成') + '</h3>' +
+        '<p>' + msg + '</p>' +
+        '<button type="button" class="btn primary" id="again">再练一次</button>' +
+      '</div>';
+    $('#progressBar').style.width = '100%';
+    $('#score').textContent = '答对 ' + s + ' / ' + total;
+  }
+  function nextStep(){
+    if(picked[qi] === null) return;
+    if(qi < QUIZ.length - 1){ qi++; renderQuiz(); }
+    else { showSummary(); }
+  }
+  function restart(){
+    qBody.innerHTML = QUIZ_HTML;
+    picked[0] = picked[1] = picked[2] = null;
+    qi = 0;
+    renderQuiz();
+  }
+  qBody.addEventListener('click', function(e){
+    if(e.target.closest('#next')){ nextStep(); return; }
+    if(e.target.closest('#again')){ restart(); }
+  });
+  renderQuiz();
+
+  /* ================= 滚动显现与导航高亮 ================= */
+  if('IntersectionObserver' in window && !reduceMotion){
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold:.1, rootMargin:'0px 0px -6% 0px' });
+    $$('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    $$('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+  /* 兜底：观察器未触发时（如打印或特殊环境），稍后显示全部内容 */
+  window.setTimeout(function(){
+    if(!document.querySelector('.reveal.in')){
+      $$('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+  }, 1200);
+
+  const navLinks = $$('.topnav a');
+  const secs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && secs.length){
+    const spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, { rootMargin:'-40% 0px -55% 0px' });
+    secs.forEach(function(s){ spy.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
